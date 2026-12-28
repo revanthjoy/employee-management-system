@@ -26,5 +26,12 @@ pipeline {
                 archiveArtifacts artifacts: 'employee-management-system/target/*.jar'
             }
         }
+        stage('SSH Deployment Test') {
+            steps {
+                sh '''
+                    ssh -o BatchMode=yes jenkins-deploy@172.31.39.115 '/home/jenkins-deploy/ems-deploy/deploy.sh'
+                '''
+            }
+        }
     }
 }
