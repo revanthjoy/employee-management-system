@@ -29,7 +29,7 @@ pipeline {
         stage('SSH Deployment Test') {
             steps {
                 sh '''
-                    ssh -o BatchMode=yes jenkins-deploy@172.31.39.115 '/home/jenkins-deploy/ems-deploy/deploy.sh'
+                    ssh -o BatchMode=yes jenkins-deploy@172.31.39.115 'sudo -n /usr/bin/systemctl start ems-deploy.service'
                 '''
             }
         }
